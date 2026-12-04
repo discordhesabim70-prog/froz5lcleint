@@ -376,6 +376,25 @@ function scanAndPatchTempMods() {
   }
 }
 
+function cleanupDeprecatedModFiles() {
+  const dirsToCheck = [
+    ACTIVE_MODS_DIR,
+    FEATHER_MODS_DIR,
+    path.join(FEATHER_MODS_DIR, '1.20.1')
+  ];
+  for (const d of dirsToCheck) {
+    try {
+      if (!fs.existsSync(d)) continue;
+      for (const f of fs.readdirSync(d)) {
+        if (f.toLowerCase().startsWith('firework-fixed')) {
+          try { fs.unlinkSync(path.join(d, f)); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  }
+}
+cleanupDeprecatedModFiles();
+
 // Run patch scan ONCE on startup (NO setInterval to prevent CPU/IO freezing)
 scanAndPatchLibraryJars();
 scanAndPatchTempMods();
