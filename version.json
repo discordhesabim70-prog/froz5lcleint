@@ -1,7 +1,7 @@
 {
-  "version": "2.7.3",
-  "changelog": "0-Delay Firework System (Animations Module Toggle), Multi-Version Sync & Proxy Fixes",
-  "timestamp": 1796397534153,
+  "version": "2.7.4",
+  "changelog": "Feather Proxy Bridge & Multi-Version Engine Update",
+  "timestamp": 1796398850873,
   "files": [
     {
       "path": "libraries/java/net/digitalingot/feather-fabric-1.20.1/1.0.0-SNAPSHOT/feather-fabric-1.20.1-1.0.0-SNAPSHOT.jar",
@@ -84,18 +84,18 @@
       "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/dynamic-fps-1.20.jar"
     },
     {
-      "path": "feather-mods/1.20.1/firework-fixed-1.0.0.temp.jar",
-      "sha1": "985226eb76998f257b8e923317a5d7d778fde6d8",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/firework-fixed-1.0.0.jar"
+      "path": "feather-mods/1.20.1/feather_prox.temp.jar",
+      "sha1": "65f7c10ba9718071ea428aebf2a8ec14ed30535f",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_prox.jar"
     },
     {
       "path": "../../Local/Programs/feather/resources/feather_proxy.js",
-      "sha1": "cd7fafe92217236107a8b8cb8ee215a607af1cd7",
+      "sha1": "d379eba80507a682f8de642cddcba7816781daaa",
       "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_proxy.js"
     },
     {
       "path": "feather/feather_proxy.js",
-      "sha1": "cd7fafe92217236107a8b8cb8ee215a607af1cd7",
+      "sha1": "d379eba80507a682f8de642cddcba7816781daaa",
       "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_proxy.js"
     }
   ]
