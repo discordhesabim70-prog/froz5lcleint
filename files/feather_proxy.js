@@ -70,6 +70,19 @@ function saveUpdateConfig(cfg) {
   } catch (e) {}
 }
 
+function isNewerVersion(remoteVer, localVer) {
+  const r = String(remoteVer || '').split('.').map(n => parseInt(n, 10) || 0);
+  const l = String(localVer || '').split('.').map(n => parseInt(n, 10) || 0);
+  const len = Math.max(r.length, l.length);
+  for (let i = 0; i < len; i++) {
+    const rv = r[i] || 0;
+    const lv = l[i] || 0;
+    if (rv > lv) return true;
+    if (rv < lv) return false;
+  }
+  return false;
+}
+
 function checkForRemoteUpdates() {
   const cfg = getUpdateConfig();
   if (!cfg.autoUpdate || !cfg.updateUrl) return;
@@ -84,7 +97,7 @@ function checkForRemoteUpdates() {
     res.on('end', () => {
       try {
         const remote = JSON.parse(data);
-        if (remote && remote.version && remote.version !== cfg.currentVersion && Array.isArray(remote.files)) {
+        if (remote && remote.version && isNewerVersion(remote.version, cfg.currentVersion) && Array.isArray(remote.files)) {
           console.log(`[Feather Auto-Updater] New update found: v${remote.version} (current: v${cfg.currentVersion})`);
           downloadAndApplyUpdate(remote, cfg);
         }
@@ -94,58 +107,100 @@ function checkForRemoteUpdates() {
   req.on('error', () => {});
 }
 
+function updateVersionJsonHashForJar(jarFileName, jarBuf) {
+  try {
+    if (!fs.existsSync(FEATHER_VERSIONS_DIR)) return;
+    const newSha = sha1(jarBuf);
+    const newSize = jarBuf.length;
+    for (const vf of fs.readdirSync(FEATHER_VERSIONS_DIR)) {
+      if (!vf.endsWith('.json') || vf === 'runtime_index.json') continue;
+      const vPath = path.join(FEATHER_VERSIONS_DIR, vf);
+      let content = fs.readFileSync(vPath, 'utf8');
+      const jarIdx = content.indexOf(jarFileName);
+      if (jarIdx !== -1) {
+        const blockStart = content.lastIndexOf('{', jarIdx);
+        const blockEnd = content.indexOf('}', jarIdx);
+        if (blockStart !== -1 && blockEnd !== -1) {
+          const block = content.substring(blockStart, blockEnd + 1);
+          const updatedBlock = block
+            .replace(/"sha1"\s*:\s*"[a-f0-9]+"/, `"sha1": "${newSha}"`)
+            .replace(/"size"\s*:\s*\d+/, `"size": ${newSize}`);
+          content = content.substring(0, blockStart) + updatedBlock + content.substring(blockEnd + 1);
+          fs.writeFileSync(vPath, content, 'utf8');
+        }
+      }
+    }
+  } catch (e) {}
+}
+
 function downloadAndApplyUpdate(remote, cfg) {
   let pending = remote.files.length;
+  let failedCount = 0;
   if (pending === 0) return;
-  
+
+  function finishOne(ok) {
+    if (!ok) failedCount++;
+    pending--;
+    if (pending === 0 && failedCount === 0) {
+      cfg.currentVersion = remote.version;
+      cfg.lastChecked = Date.now();
+      saveUpdateConfig(cfg);
+      console.log(`[Feather Auto-Updater] Upgraded to v${remote.version}!`);
+    }
+  }
+
   remote.files.forEach(f => {
     const dest = path.join(MC_DIR, f.path);
     const client = f.url.startsWith('https://') ? https : http;
-    client.get(f.url, { timeout: 10000 }, (res) => {
-      if (res.statusCode !== 200) return;
+    let settled = false;
+    const done = (ok) => {
+      if (settled) return;
+      settled = true;
+      finishOne(ok);
+    };
+
+    client.get(f.url, { timeout: 15000 }, (res) => {
+      if (res.statusCode !== 200) {
+        res.resume();
+        return done(false);
+      }
       const chunks = [];
       res.on('data', c => chunks.push(c));
       res.on('end', () => {
+        let ok = false;
         try {
           const buf = Buffer.concat(chunks);
           fs.mkdirSync(path.dirname(dest), { recursive: true });
           fs.writeFileSync(dest, buf);
           console.log(`[Feather Auto-Updater] Downloaded: ${f.path}`);
 
-          // Also mirror to feather-mods / mods
+          // Mirror core client jars to feather-mods, mods, and update version json sha1/size
           if (f.path.includes('feather-fabric-')) {
             const baseName = path.basename(dest);
-            const tempModDest = path.join(MC_DIR, 'feather-mods', baseName.replace(/\.jar$/, '.temp.jar'));
+            const tempName = baseName.endsWith('.temp.jar') ? baseName : baseName.replace(/\.jar$/, '.temp.jar');
+            for (const targetModDir of [FEATHER_MODS_DIR, ACTIVE_MODS_DIR]) {
+              try {
+                fs.mkdirSync(targetModDir, { recursive: true });
+                fs.writeFileSync(path.join(targetModDir, tempName), buf);
+              } catch (e) {}
+            }
+            const cleanJarName = baseName.replace(/\.temp\.jar$/, '.jar');
+            updateVersionJsonHashForJar(cleanJarName, buf);
+          } else if (f.path.endsWith('feather_proxy.js')) {
             try {
-              fs.writeFileSync(tempModDest, buf);
-              console.log(`[Feather Auto-Updater] Mirrored to feather-mods: ${tempModDest}`);
-            } catch (e) {}
-          } else if (f.path.includes('feather-mods')) {
-            const baseName = path.basename(dest);
-            const regularModName = baseName.replace(/\.temp\.jar$/, '.jar');
-            const modDest = path.join(MC_DIR, 'mods', regularModName);
-            try {
-              fs.writeFileSync(modDest, buf);
-              console.log(`[Feather Auto-Updater] Mirrored to mods: ${modDest}`);
-            } catch (e) {}
-          } else if (f.path.includes('mods')) {
-            const baseName = path.basename(dest);
-            const tempModDest = path.join(MC_DIR, 'feather-mods', baseName.endsWith('.temp.jar') ? baseName : baseName.replace(/\.jar$/, '.temp.jar'));
-            try {
-              fs.writeFileSync(tempModDest, buf);
-              console.log(`[Feather Auto-Updater] Mirrored to feather-mods: ${tempModDest}`);
+              const localApp = process.env.LOCALAPPDATA || path.join(MC_DIR, '..', '..', 'Local');
+              const realProxyDest = path.join(localApp, 'Programs', 'feather', 'resources', 'feather_proxy.js');
+              if (path.resolve(dest).toLowerCase() !== path.resolve(realProxyDest).toLowerCase() && fs.existsSync(path.dirname(realProxyDest))) {
+                fs.writeFileSync(realProxyDest, buf);
+              }
             } catch (e) {}
           }
+          ok = true;
         } catch (e) {}
-        pending--;
-        if (pending === 0) {
-          cfg.currentVersion = remote.version;
-          cfg.lastChecked = Date.now();
-          saveUpdateConfig(cfg);
-          console.log(`[Feather Auto-Updater] Upgraded to v${remote.version}!`);
-        }
+        done(ok);
       });
-    }).on('error', () => {});
+      res.on('error', () => done(false));
+    }).on('error', () => done(false));
   });
 }
 
@@ -405,6 +460,46 @@ if (fs.existsSync(LANG_DIR)) {
   }
 }
 
+function syncModsForVersion(targetVer) {
+  try {
+    // Remove version-specific extra mods from other versions first so 1.18.2 / 26.x never load 1.20.1-only mods
+    if (fs.existsSync(FEATHER_MODS_DIR) && fs.existsSync(ACTIVE_MODS_DIR)) {
+      for (const entry of fs.readdirSync(FEATHER_MODS_DIR, { withFileTypes: true })) {
+        if (entry.isDirectory() && entry.name !== targetVer) {
+          const otherDir = path.join(FEATHER_MODS_DIR, entry.name);
+          for (const ofile of fs.readdirSync(otherDir)) {
+            if (ofile.startsWith('feather-fabric-')) continue;
+            const activeCopy = path.join(ACTIVE_MODS_DIR, ofile);
+            if (fs.existsSync(activeCopy)) {
+              try { fs.unlinkSync(activeCopy); } catch (e) {}
+            }
+            const nonTempCopy = path.join(ACTIVE_MODS_DIR, ofile.replace(/\.temp\.jar$/, '.jar'));
+            if (fs.existsSync(nonTempCopy)) {
+              try { fs.unlinkSync(nonTempCopy); } catch (e) {}
+            }
+          }
+        }
+      }
+    }
+
+    const versionModsDir = path.join(FEATHER_MODS_DIR, targetVer);
+    if (!fs.existsSync(versionModsDir)) return;
+    fs.mkdirSync(ACTIVE_MODS_DIR, { recursive: true });
+    console.log(`[Feather Multi-Version Engine] Sürüm algılandı: ${targetVer}`);
+    const vFiles = fs.readdirSync(versionModsDir);
+    for (const vf of vFiles) {
+      if (vf.endsWith('.jar') || vf.endsWith('.temp.jar')) {
+        const src = path.join(versionModsDir, vf);
+        const dest = path.join(ACTIVE_MODS_DIR, vf);
+        try {
+          fs.copyFileSync(src, dest);
+          console.log(`[Feather Multi-Version Engine] ${vf} -> aktif edildi.`);
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -532,25 +627,6 @@ const server = http.createServer((req, res) => {
           }
           body = Buffer.from(JSON.stringify(idxObj), 'utf8');
         } catch (e) {}
-function syncModsForVersion(targetVer) {
-  try {
-    const versionModsDir = path.join(FEATHER_MODS_DIR, targetVer);
-    if (!fs.existsSync(versionModsDir)) return;
-    console.log(`[Feather Multi-Version Engine] Sürüm algılandı: ${targetVer}`);
-    const vFiles = fs.readdirSync(versionModsDir);
-    for (const vf of vFiles) {
-      if (vf.endsWith('.jar') || vf.endsWith('.temp.jar')) {
-        const src = path.join(versionModsDir, vf);
-        const dest = path.join(ACTIVE_MODS_DIR, vf);
-        try {
-          fs.copyFileSync(src, dest);
-          console.log(`[Feather Multi-Version Engine] ${vf} -> aktif edildi.`);
-        } catch (e) {}
-      }
-    }
-  } catch (e) {}
-}
-
       } else if (glPath.includes('/versions/') && glPath.endsWith('.json')) {
         try {
           const verFileName = path.basename(glPath);
