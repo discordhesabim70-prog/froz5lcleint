@@ -1,0 +1,69 @@
+{
+  "version": "2.7.10",
+  "changelog": "Version mapping repair, transactional updater, rollback and visible update status.",
+  "files": [
+    {
+      "path": "feather/feather_proxy.js",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba-feather_proxy.js",
+      "sha1": "d00c506d6703fd603763da4e9410b427b8e713cd",
+      "sha256": "0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba",
+      "size": 33402
+    },
+    {
+      "path": "libraries/java/net/digitalingot/feather-fabric-1.18.2/1.0.0-SNAPSHOT/feather-fabric-1.18.2-1.0.0-SNAPSHOT.jar",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/079be59d4346a3444f25515da3972e09f5ac3bad893a8a9d6cdd47fad03adb48-1.18.2.jar",
+      "sha1": "346b2a5405f0381c3dd70f99bab372fe4240c1f6",
+      "sha256": "079be59d4346a3444f25515da3972e09f5ac3bad893a8a9d6cdd47fad03adb48",
+      "size": 3837352
+    },
+    {
+      "path": "feather-versions/1.18.2-fabric.json",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/846fbf8832ff00560a9369006de93fa41eb423307a184accf45720b831e32724-1.18.2-fabric.json",
+      "sha1": "a44ebf399b88199f09d700ebf27ece3e0c5d7948",
+      "sha256": "846fbf8832ff00560a9369006de93fa41eb423307a184accf45720b831e32724",
+      "size": 38439
+    },
+    {
+      "path": "libraries/java/net/digitalingot/feather-fabric-1.20.1/1.0.0-SNAPSHOT/feather-fabric-1.20.1-1.0.0-SNAPSHOT.jar",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/2eb9aac0a8a6fc479826e4c1f12bc4122c198cdbe1541e15766151093584fb7d-1.20.1.jar",
+      "sha1": "f30f88b03c4c04e9e03b442f1652afe99cfb2eac",
+      "sha256": "2eb9aac0a8a6fc479826e4c1f12bc4122c198cdbe1541e15766151093584fb7d",
+      "size": 3869500
+    },
+    {
+      "path": "feather-versions/1.20.1-fabric.json",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/865e2e73d342a83b32bf8954e97a1b716c6bb5443ba93e67597662def2e2a9a5-1.20.1-fabric.json",
+      "sha1": "db491a7dcd57753feee4deeb15e55c8d03fade37",
+      "sha256": "865e2e73d342a83b32bf8954e97a1b716c6bb5443ba93e67597662def2e2a9a5",
+      "size": 34746
+    },
+    {
+      "path": "libraries/java/net/digitalingot/feather-fabric-26.1.2/1.0.0-SNAPSHOT/feather-fabric-26.1.2-1.0.0-SNAPSHOT.jar",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/985bb478f072fed0c6903ae7cdf0da645d46a81164b9c5e7ea5af3d7897a4544-26.1.2.jar",
+      "sha1": "a5120ac56ecc0d02e9f809fe2760bc72fb4ef56d",
+      "sha256": "985bb478f072fed0c6903ae7cdf0da645d46a81164b9c5e7ea5af3d7897a4544",
+      "size": 6109651
+    },
+    {
+      "path": "feather-versions/26.1.2-fabric.json",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/63ddbb66436d7c0a8d1031df5e63b7853e2f77f2c5f20bbb6ea576b8a10576ff-26.1.2-fabric.json",
+      "sha1": "a1b348929d9b29018870794332d5c1c3c02e1be2",
+      "sha256": "63ddbb66436d7c0a8d1031df5e63b7853e2f77f2c5f20bbb6ea576b8a10576ff",
+      "size": 40344
+    },
+    {
+      "path": "libraries/java/net/digitalingot/feather-fabric-26.2/1.0.0-SNAPSHOT/feather-fabric-26.2-1.0.0-SNAPSHOT.jar",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/8ed489e2f174a414fbb327f6f637f931f48808e91d67e9b6e75d6eb12dcd7484-26.2.jar",
+      "sha1": "475db345ded1aa9d4463c55aacbaea3999193044",
+      "sha256": "8ed489e2f174a414fbb327f6f637f931f48808e91d67e9b6e75d6eb12dcd7484",
+      "size": 6307758
+    },
+    {
+      "path": "feather-versions/26.2-fabric.json",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/9e2c0fee6ad7af4d045cfd0b9150bca01b95804cebde2d21fa244a9b3839cdec-26.2-fabric.json",
+      "sha1": "a845a49a2f896a330b2bc3e84784dc670da693cd",
+      "sha256": "9e2c0fee6ad7af4d045cfd0b9150bca01b95804cebde2d21fa244a9b3839cdec",
+      "size": 45689
+    }
+  ]
+}

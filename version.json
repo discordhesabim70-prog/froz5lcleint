@@ -1,102 +1,20 @@
 {
-  "version": "2.7.4",
-  "changelog": "Feather Proxy Bridge & Multi-Version Engine Update",
-  "timestamp": 1796398850873,
+  "version": "2.7.9",
+  "changelog": "Prof Client updater bootstrap. Restart the proxy before the full update.",
   "files": [
     {
-      "path": "libraries/java/net/digitalingot/feather-fabric-1.20.1/1.0.0-SNAPSHOT/feather-fabric-1.20.1-1.0.0-SNAPSHOT.jar",
-      "sha1": "9872e8337c782cf8292f4c59c290d6c054b59ccf",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/1.20.1.jar"
-    },
-    {
-      "path": "libraries/java/net/digitalingot/feather-fabric-1.18.2/1.0.0-SNAPSHOT/feather-fabric-1.18.2-1.0.0-SNAPSHOT.jar",
-      "sha1": "8346dc9cf448163a40c0738e6d82ad7b896ebfdc",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/1.18.2.jar"
-    },
-    {
-      "path": "libraries/java/net/digitalingot/feather-fabric-26.1.2/1.0.0-SNAPSHOT/feather-fabric-26.1.2-1.0.0-SNAPSHOT.jar",
-      "sha1": "e3c0305e69896c373d2972ff8cb371c67edc91ee",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/26.1.2.jar"
-    },
-    {
-      "path": "libraries/java/net/digitalingot/feather-fabric-26.2/1.0.0-SNAPSHOT/feather-fabric-26.2-1.0.0-SNAPSHOT.jar",
-      "sha1": "b6044a0ae3c0549b2d540f13f31550f1d1382f16",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/26.2.jar"
-    },
-    {
-      "path": "mods/feather-fabric-1.20.1-1.0.0-SNAPSHOT.temp.jar",
-      "sha1": "9872e8337c782cf8292f4c59c290d6c054b59ccf",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/1.20.1.jar"
-    },
-    {
-      "path": "feather-versions/1.20.1-fabric.json",
-      "sha1": "cd745bee6585f1486454b87e6a84e5e0a295704e",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/1.20.1-fabric.json"
-    },
-    {
-      "path": "feather-versions/1.18.2-fabric.json",
-      "sha1": "34874334b2f2b239a85cf10a45554040f13f934c",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/1.18.2-fabric.json"
-    },
-    {
-      "path": "feather-versions/26.1.2-fabric.json",
-      "sha1": "04c77eba6dfac4def72f6839db6d7d2b99f7c419",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/26.1.2-fabric.json"
-    },
-    {
-      "path": "feather-versions/26.2-fabric.json",
-      "sha1": "017ce0f46dd8cbae682fe3ab27c52319c1ef21dc",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/26.2-fabric.json"
-    },
-    {
-      "path": "feather-mods/1.20.1/Ixeris-4.6.10+1.20.1-fabric.temp.jar",
-      "sha1": "45babe59382734771403c3b94ed941a13009a7f8",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/ixeris-1.20.1.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/krypton-0.2.3.temp.jar",
-      "sha1": "4d499819effd8afe811e5d93952fcc46765a00df",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/krypton-0.2.3.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/ImmediatelyFast-Fabric-1.5.5+1.20.4.temp.jar",
-      "sha1": "9f0110b60dc752ca093f2fc10a72d221b6dc8ac3",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/immediatelyfast-1.20.4.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/lithium-fabric-mc1.20.1-0.11.4.temp.jar",
-      "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/lithium-1.20.1.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/enhancedblockentities-0.9+1.20.temp.jar",
-      "sha1": "61cfe50f69f8ef9e3640c0269ef158870f5b0410",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/ebe-1.20.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/reeses_sodium_options-1.7.2+mc1.20.1-build.101.temp.jar",
-      "sha1": "206f1b01b99ac3df99ddd84ed96b466a8700412d",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/reeses-sodium-options-1.20.1.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/dynamic-fps-3.11.4+minecraft-1.20.0-fabric.temp.jar",
-      "sha1": "38196ee5bcfb3605f9bb9e52a45916b250216313",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/dynamic-fps-1.20.jar"
-    },
-    {
-      "path": "feather-mods/1.20.1/feather_prox.temp.jar",
-      "sha1": "65f7c10ba9718071ea428aebf2a8ec14ed30535f",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_prox.jar"
+      "path": "feather/feather_proxy.js",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba-feather_proxy.js",
+      "sha1": "d00c506d6703fd603763da4e9410b427b8e713cd",
+      "sha256": "0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba",
+      "size": 33402
     },
     {
       "path": "../../Local/Programs/feather/resources/feather_proxy.js",
-      "sha1": "d379eba80507a682f8de642cddcba7816781daaa",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_proxy.js"
-    },
-    {
-      "path": "feather/feather_proxy.js",
-      "sha1": "d379eba80507a682f8de642cddcba7816781daaa",
-      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/files/feather_proxy.js"
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba-feather_proxy.js",
+      "sha1": "d00c506d6703fd603763da4e9410b427b8e713cd",
+      "sha256": "0e3bfc5ea6826b82e29d51a4e8315201f82deac086139f0c95cb5fcde2cd92ba",
+      "size": 33402
     }
   ]
 }
