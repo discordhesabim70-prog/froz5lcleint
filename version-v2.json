@@ -1,6 +1,6 @@
 {
-  "version": "2.7.10",
-  "changelog": "Version mapping repair, transactional updater, rollback and visible update status.",
+  "version": "2.7.11",
+  "changelog": "Minecraft 1.20.1: ağda Elytra ve fişek girdisi düzeltmesi.",
   "files": [
     {
       "path": "feather/feather_proxy.js",
@@ -64,6 +64,13 @@
       "sha1": "a845a49a2f896a330b2bc3e84784dc670da693cd",
       "sha256": "9e2c0fee6ad7af4d045cfd0b9150bca01b95804cebde2d21fa244a9b3839cdec",
       "size": 45689
+    },
+    {
+      "path": "feather-mods/1.20.1/Prof-Elytra-Fix-1.20.1.jar",
+      "url": "https://raw.githubusercontent.com/discordhesabim70-prog/froz5lcleint/main/releases/120d1b7a707dd7488577e63040d301c2c320d42c9a682ab6d7507b9e32b26bf4-Prof-Elytra-Fix-1.20.1.jar",
+      "sha1": "38fbd2befd00671e7a6df5ed986911fb785f8fa9",
+      "sha256": "120d1b7a707dd7488577e63040d301c2c320d42c9a682ab6d7507b9e32b26bf4",
+      "size": 4706
     }
   ]
 }
